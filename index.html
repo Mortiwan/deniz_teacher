@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Teacher Deniz Creative Studio</title>
+
+  <!-- Google Search Console Doğrulama Etiketi (Kurulum aşamasında Deniz için yenisi eklenecek) -->
+
+  <!-- Google Arama Motoru (SEO) - Öğrenci Arayüzü Açık, Öğretmen Linke Özel -->
+  <meta id="seoRobotsMeta" name="robots" content="index, follow" />
+  <meta name="description" content="Teacher Deniz Creative Studio - İnteraktif İngilizce Sınıf Stüdyosu, Sözlük, Gramer ve Canlı Sınıf Oyunları." />
+  <meta name="keywords" content="Teacher Deniz, Teacher Deniz Creative Studio, İngilizce Stüdyosu, Classroom Games" />
+
+  <!-- Tarayıcı Sekmesi İkonu (Favicon) - Erkek Öğretmen Avatarı (Mavi-Beyaz Tema) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%23eff6ff' stroke='%232563eb' stroke-width='6'/%3E%3Ctext x='50' y='68' font-size='56' text-anchor='middle'%3E%F0%9F%91%A8%E2%80%8D%F0%9F%8F%AB%3C/text%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&family=Patrick+Hand&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=1.1" />
+</head>
+<body>
+
+  <!-- ÜST KULLANICI & ÖĞRETMEN ÇUBUĞU -->
+  <div class="top-utility-strip">
+    <div class="utility-left">
+      <!-- Giriş Yapılmamışken Sol Üstte Yan Yana Oturum Aç / Kayıt Ol -->
+      <div id="guestAuthButtons" class="auth-pair">
+        <button id="openLoginBtn" class="mini-pill-btn login-pill">🔑 Oturum Aç</button>
+        <button id="openRegisterBtn" class="mini-pill-btn register-pill">📝 Kayıt Ol</button>
+      </div>
+
+      <!-- Öğrenci Giriş Yaptığında Açılan Profil Kutusu (Çıkış Tuşunun Hemen Üstünde "Profilim") -->
+      <div id="studentProfileDropdownWrap" class="profile-dropdown-wrap hidden">
+        <button id="studentProfileTriggerBtn" class="student-avatar-trigger" type="button">
+          <span id="topStudentAvatar" class="av-circle">👦🏻</span>
+          <span id="topStudentName">Öğrenci</span>
+          <span id="topStudentClassBadge" class="cls-tag">9-A</span>
+          <span style="font-size:0.75rem;margin-left:4px">▼</span>
+        </button>
+        <div class="profile-dropdown-menu">
+          <button id="openMyProfileBtn" class="profile-menu-item profile-main-item" type="button">
+            👤 Profilim (Avatar & Duvar)
+          </button>
+          <button id="studentLogoutBtn" class="profile-menu-item logout-item" type="button">
+            🚪 Çıkış Yap
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="utility-right">
+      <!-- Öğretmen Giriş Yaptığında Profilim & Çıkış Menüsü -->
+      <button id="teacherAuthBtn" class="mini-pill-btn teacher-pill hidden">👨‍🏫 Öğretmen Girişi</button>
+
+      <div id="teacherProfileDropdownWrap" class="profile-dropdown-wrap hidden">
+        <button class="student-avatar-trigger teacher-active-trigger" type="button">
+          <span id="topTeacherAvatar" class="av-circle">👨‍🏫</span>
+          <span id="topTeacherName">Teacher Deniz</span>
+          <span class="cls-tag">Yönetici</span>
+          <span style="font-size:0.75rem;margin-left:4px">▼</span>
+        </button>
+        <div class="profile-dropdown-menu right-aligned">
+          <button id="openTeacherProfileBtn" class="profile-menu-item profile-main-item" type="button">
+            👤 Profilim (Avatar & Özelleştir)
+          </button>
+          <button id="teacherLogoutBtn" class="profile-menu-item logout-item" type="button">
+            🔒 Öğretmen Çıkışı
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       ORİJİNAL 3'LÜ RULO NOT KAĞIDI MENÜSÜ (ÜZERİNE GELİNCE AÇILIR)
+  ========================================================== -->
+  <nav class="scroll-nav-bar">
+
+    <!-- 1. RULO: STÜDYO & ARAÇLAR -->
+    <div class="scroll-dropdown">
+      <button class="scroll-capsule-btn active" type="button">
+        <span class="scroll-spiral"></span>
+        <span class="scroll-label">📜 1. Stüdyo & Araçlar</span>
+        <span class="scroll-spiral"></span>
+      </button>
+      <div class="unroll-paper-menu">
+        <button class="unroll-item active" data-page="page-home">🏠 Ana Sayfa & Sınıf Stüdyosu</button>
+        <button class="unroll-item" data-page="page-dictionary">📘 Sözlük & Gramer Stüdyosu</button>
+        <button class="unroll-item" data-page="page-listening">🎧 Dinleme & Telaffuz Laboratuvarı</button>
+        <button class="unroll-item" data-page="page-worksheet">📄 Çalışma Kağıdı (Worksheet) Oluşturucu</button>
+        <button class="unroll-item" data-page="page-notebook">📓 Kişisel Not Defteri & Paint Çizim</button>
+      </div>
+    </div>
+
+    <!-- 2. RULO: CLASSROOM GAMES -->
+    <div class="scroll-dropdown">
+      <button class="scroll-capsule-btn" type="button">
+        <span class="scroll-spiral"></span>
+        <span class="scroll-label">🎮 2. Classroom Games</span>
+        <span class="scroll-spiral"></span>
+      </button>
+      <div class="unroll-paper-menu">
+        <button class="unroll-item" data-page="page-games" data-gametype="quiz">⚡ Quiz Arena</button>
+        <button class="unroll-item" data-page="page-games" data-gametype="word">🔤 Word Finder</button>
+        <button class="unroll-item" data-page="page-games" data-gametype="tf">✅ True or False</button>
+        <button class="unroll-item" data-page="page-games" data-gametype="sentence">🧩 Sentence Builder</button>
+      </div>
+    </div>
+
+    <!-- 3. RULO: İLHAM & REHBER -->
+    <div class="scroll-dropdown">
+      <button class="scroll-capsule-btn" type="button">
+        <span class="scroll-spiral"></span>
+        <span class="scroll-label">✨ 3. İlham & Rehber</span>
+        <span class="scroll-spiral"></span>
+      </button>
+      <div class="unroll-paper-menu">
+        <button class="unroll-item" data-page="page-tips">💡 Pratik İngilizce & Ders İpuçları</button>
+        <button class="unroll-item" data-page="page-complaints">📮 Web Sitesi Şikayet & Öneri Kutusu</button>
+        <button class="unroll-item" data-page="page-workshop">🚀 Gelecek Atölye Modülleri</button>
+        <button class="unroll-item" data-page="page-about">👨‍🏫 Hakkında & Geliştirici</button>
+      </div>
+    </div>
+
+  </nav>
+
+  <!-- =========================================================
+       ANA DEFTER SAYFASI (HER SEÇENEK KENDİ BAĞIMSIZ SAYFASINDA AÇILIR)
+  ========================================================== -->
+  <main class="notebook-sheet">
+    <div class="binder-holes" id="binderHoles"></div>
+
+    <!-- =======================================================
+         SAYFA 1: ANA SAYFA (DENİZ'E ÖZEL OKUL TEMASI)
+    ======================================================== -->
+    <section id="page-home" class="notebook-page active">
+
+      <!-- Sadece Deniz Hoca Giriş Yaptığında Açılan Öğretmen Kontrol Paneli -->
+      <div id="teacherControlBanner" class="teacher-orange-banner hidden">
+        <div class="teacher-banner-top">
+          <div class="teacher-crown-circle">👑</div>
+          <div>
+            <h3>Öğretmen Kontrol Paneli Aktif (Hoş Geldin Deniz Hoca!)</h3>
+            <p>Öğrencilerin kendi aralarında oyun kurma iznini buradan anlık değiştirebilirsin.</p>
+          </div>
+        </div>
+        <div class="teacher-banner-Whitepill-row">
+          <div class="teacher-white-pill">
+            <span>Öğrenciler Oyun Kurabilsin:</span>
+            <label class="switch-ui">
+              <input type="checkbox" id="studentHostToggle" />
+              <span class="switch-track"></span>
+            </label>
+            <span id="studentHostStatusBadge" class="yellow-status-tag">Sadece Öğretmen (Kapalı)</span>
+          </div>
+          <button id="openTeacherMessagesQuickBtn" class="mini-pill-btn white-pill">
+            📬 Gelen Öğrenci Şikayet & Mesajları (<span id="complaintCountBadge">0</span>)
+          </button>
+        </div>
+      </div>
+
+      <!-- Karşılama Kutusu -->
+      <div class="lined-box welcome-box">
+        <p class="welcome-kicker">✨ INTERACTIVE ENGLISH STUDIO & CLASSROOM HUB ✨</p>
+        <h1>Welcome to Teacher Deniz Creative Studio!</h1>
+        <p class="welcome-sub">Kalemlerini hazırla, not defterini aç! Birlikte öğrenmek, yarışmak ve İngilizceyi keşfetmek için sınıf stüdyomuza hoş geldin.</p>
+      </div>
+
+      <!-- Orijinal 3 Sütunlu Ana Sayfa Düzeni -->
+      <div class="home-three-columns">
+
+        <!-- SOL SÜTUN: AHŞAP ÇERÇEVELİ YEŞİL OKUL TAHTASI + SARI POST-IT -->
+        <div class="home-col-left">
+          <div class="chalkboard-stage">
+            <div id="schoolChalkboard" class="school-chalkboard" aria-label="Öğrenci Sınıf Tahtası">
+              <div class="chalkboard-wood-frame">
+                <div class="chalkboard-slate">
+                  <div class="chalkboard-dust-overlay" aria-hidden="true"></div>
+                  <span class="chalk-kicker">Öğrenci Sınıf Davet Linki</span>
+                  <div class="chalk-link-row">
+                    <span id="chalkClassLinkText" class="chalk-white-link">mortiwan.github.io/deniz_teacher</span>
+                    <button id="copyClassLinkBtn" class="chalk-blue-copy-btn" type="button" title="Öğrenci linkini kopyala">Kopyala</button>
+                  </div>
+                </div>
+                <div class="chalkboard-tray" aria-hidden="true">
+                  <span class="chalk-stick chalk-stick-white"></span>
+                  <span class="chalk-stick chalk-stick-blue"></span>
+                  <span class="chalk-eraser"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="yellow-postit-card">
+            <div class="postit-header">
+              <h4>📌 Word & Idiom of the Day</h4>
+              <button id="refreshDailyWordBtn" class="postit-refresh-btn">🔄<br>Yenile</button>
+            </div>
+            <span class="tag-orange">GÜNÜN KELİMESİ</span>
+            <h3 id="dailyWordTitle">Enthusiasm</h3>
+            <p id="dailyWordTr" class="postit-tr">TR Coşku, heves, büyük istek.</p>
+            <p id="dailyWordEx" class="postit-ex">"His enthusiasm makes every English lesson unforgettable."</p>
+
+            <span class="tag-dark">GÜNÜN DEYİMİ (IDIOM)</span>
+            <h4 id="dailyIdiomTitle">A piece of cake</h4>
+            <p id="dailyIdiomTr" class="postit-tr">TR Çocuk oyuncağı, yapılması çok kolay</p>
+          </div>
+        </div>
+
+        <!-- ORTA SÜTUN: CRAYON TIMER -->
+        <div class="home-col-center">
+          <div class="timer-roof-triangle"></div>
+          <div class="lined-widget-card timer-widget">
+            <div class="widget-head-row">
+              <h4>🎨 Crayon Timer (Ders Sayacı)</h4>
+              <span class="zilli-circle">🔔<br>Zilli</span>
+            </div>
+            <p class="widget-sub">Etkinlik süresini seç ve başlat; süre bittiğinde okul zili çalar!</p>
+
+            <div class="timer-min-buttons">
+              <button class="time-opt-btn" data-sec="60">1 Dakika</button>
+              <button class="time-opt-btn active" data-sec="180">3 Dakika</button>
+              <button class="time-opt-btn" data-sec="300">5 Dakika</button>
+            </div>
+
+            <div id="timerDisplay" class="timer-clock-box">03:00</div>
+
+            <div class="timer-controls">
+              <button id="timerStartBtn" class="mini-pill-btn orange-pill">▶️ Başlat</button>
+              <button id="timerResetBtn" class="mini-pill-btn outline-pill">Sıfırla</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- SAĞ SÜTUN: LUCKY PENCIL (ŞANSLI KALEM) -->
+        <div class="home-col-right">
+          <div class="lined-widget-card lucky-widget">
+            <div class="akilli-kalem-badge">🎯 AKILLI KALEM SINIF SEÇİCİ</div>
+
+            <div class="lucky-top-row">
+              <h4>✏️ Lucky Pencil (Şanslı Kalem)</h4>
+              <div id="teacherClassButtons" class="class-selector-group"></div>
+            </div>
+
+            <p class="widget-sub">Okul numaranı ve adını bir kez kaydet; Şanslı Kalem dönsün, sıradaki öğrenciyi ve soruyu seçsin!</p>
+
+            <div id="teacherClassManagerBox" class="teacher-class-bar hidden">
+              <span>👨‍🏫 Seçili Sınıf Öğrencilere Açık</span>
+              <button id="hideClassFromStudentsBtn" class="mini-pill-btn outline-pill">Listeyi Gizle</button>
+            </div>
+
+            <div id="activeClassStatusBox" class="class-status-strip">
+              🔒 Sınıf listesini sadece Deniz Hoca seçtiğinde görebilirsin.
+            </div>
+            <div id="luckyClassStudentsList" class="class-students-scroll hidden"></div>
+
+            <div class="pencil-dashed-arena">
+              <div id="spinningPencilIcon" class="green-pencil-icon">✏️</div>
+              <div id="luckyWinnerName" class="winner-line">🎯 No: 548 — Emir</div>
+              <div id="luckyWinnerQuestion" class="question-line">💬 Soru: "Tell us one thing you accomplished..."</div>
+              <button id="spinLuckyPencilBtn" class="mini-pill-btn orange-pill" style="margin-top:8px">🎡 Şanslı Kalemi Çevir</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =======================================================
+         SAYFA 2: İNGİLİZCE - TÜRKÇE SÖZLÜK & GRAMER STÜDYOSU
+    ======================================================== -->
+    <section id="page-dictionary" class="notebook-page">
+      <div class="lined-box section-banner-box">
+        <h2>📘 İngilizce - Türkçe Hızlı Sözlük & Gramer Stüdyosu</h2>
+        <p>Kelime anlamlarını, isim/fiil/sıfat alt türlerini, telaffuz ipuçlarını ve derslerde kullanılan tüm gramer kalıplarını anında incele.</p>
+      </div>
+
+      <div class="dict-search-row">
+        <input type="text" id="dictSearchInput" placeholder="İngilizce veya Türkçe bir kelime yazın (Örn: accomplish, diligent, kitap, light, başarmak)..." />
+        <button id="dictSearchBtn" class="dict-orange-search-btn">🔍<br>Ara</button>
+      </div>
+
+      <div id="dictLiveResultBox" class="lined-box live-dict-box hidden"></div>
+      <div id="dictFeaturedGrid" class="vocab-three-grid"></div>
+
+      <div class="grammar-section-wrap">
+        <h3 class="grammar-section-title">✏️ Hızlı Gramer & Tense Kütüphanesi (A1 - C1 Tüm Konular)</h3>
+        <div id="grammarCategoryTabs" class="grammar-filter-pills">
+          <button class="gram-tab-btn active" data-gcat="tenses">1. Tüm Tense'ler (Zamanlar)</button>
+          <button class="gram-tab-btn" data-gcat="modals">2. Modals (Can/Must/Should)</button>
+          <button class="gram-tab-btn" data-gcat="conditionals">3. If Clauses & Wish</button>
+          <button class="gram-tab-btn" data-gcat="passive">4. Passive & Reported Speech</button>
+          <button class="gram-tab-btn" data-gcat="clauses">5. Relative Clauses</button>
+          <button class="gram-tab-btn" data-gcat="conjunctions">6. Bağlaçlar & Edatlar</button>
+        </div>
+        <div id="grammarCardsContainer" class="vocab-three-grid"></div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         SAYFA 3: DİNLEME & TELAFFUZ (LISTENING) LABORATUVARI
+    ======================================================== -->
+    <section id="page-listening" class="notebook-page">
+      <div class="lined-box section-banner-box">
+        <h2>🎧 Dinleme & Telaffuz (Listening) Laboratuvarı</h2>
+        <p>Kelimelerin ve cümlelerin İngiliz (UK) ve Amerikan (US) aksanlarıyla telaffuzlarını dinle, hız ayarıyla pratik yap!</p>
+      </div>
+
+      <div class="lined-box">
+        <h3>🎙️ Serbest Cümle & Kelime Seslendirme Stüdyosu</h3>
+        <p style="font-size:0.88rem;color:#475569;margin:6px 0 12px">Aşağıdaki kutuya istediğin İngilizce kelimeyi veya cümleyi yazıp farklı aksan ve hızlarda dinleyebilirsin:</p>
+        <div class="form-stack">
+          <textarea id="listeningLabInput" rows="3">Welcome to Teacher Deniz Creative Studio! Practice makes perfect.</textarea>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <button id="speakUkBtn" class="mini-pill-btn orange-pill">🇬🇧 İngiliz Aksanı (UK) Dinle</button>
+            <button id="speakUsBtn" class="mini-pill-btn login-pill">🇺🇸 Amerikan Aksanı (US) Dinle</button>
+            <button id="speakSlowBtn" class="mini-pill-btn register-pill">🐢 Yavaşlatılmış (Tane Tane) Dinle</button>
+          </div>
+        </div>
+      </div>
+
+      <h3 style="margin:18px 0 12px">🗣️ Sınıf İçi Telaffuz Egzersiz Kartları</h3>
+      <div class="vocab-three-grid" id="pronunciationDrillGrid"></div>
+    </section>
+
+    <!-- =======================================================
+         SAYFA 4: ÇALIŞMA KAĞIDI (WORKSHEET) OLUŞTURUCU
+    ======================================================== -->
+    <section id="page-worksheet" class="notebook-page">
+      <div class="lined-box section-banner-box">
+        <h2>📄 Çalışma Kağıdı (Worksheet) Oluşturucu</h2>
+        <p>Sınıf seviyesini ve çalışma konusunu seçerek tek tıkla yazdırılabilir PDF çalışma ve test kağıdı oluştur!</p>
+      </div>
+
+      <div class="lined-box">
+        <div class="form-stack">
+          <label>1. Çalışma Kağıdı Başlığı:</label>
+          <input type="text" id="worksheetCustomTitle" value="Teacher Deniz's English Practice Worksheet" />
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+            <div>
+              <label>2. Okul Kademesi & Sınıf Seviyesi:</label>
+              <select id="worksheetLevelSelect">
+                <option value="Ortaokul (5-8. Sınıf)">Ortaokul (5, 6, 7, 8. Sınıf)</option>
+                <option value="Lise (9-12. Sınıf)" selected>Lise (9, 10, 11, 12. Sınıf)</option>
+                <option value="Üniversite (Akademik A1-C1)">Üniversite (Hazırlık / Akademik)</option>
+              </select>
+            </div>
+            <div>
+              <label>3. Çalışma Kağıdı İçerik Türü:</label>
+              <select id="worksheetTypeSelect">
+                <option value="vocab">Kelime Eşleştirme & Anlam Tablosu</option>
+                <option value="grammar">Gramer Formülleri & Boşluk Doldurma</option>
+                <option value="mixed" selected>Karma Sınav Kağıdı (Kelime + Gramer + Test)</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:10px;margin-top:6px">
+            <button id="previewWorksheetBtn" class="mini-pill-btn login-pill">👁️ Önizlemeyi Güncelle</button>
+            <button id="generateWorksheetBtn" class="mini-pill-btn orange-pill">🖨️ PDF Olarak Yazdır / Kaydet</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="worksheetPreviewBox" class="lined-box"></div>
+    </section>
+
+    <!-- =======================================================
+         SAYFA 5: KİŞİSEL NOT DEFTERİ ↔ PAINT ÇİZİM
+    ======================================================== -->
+    <section id="page-notebook" class="notebook-page">
+      <div class="lined-box section-banner-box">
+        <div class="flex-between-wrap">
+          <div>
+            <h2>📓 Kişisel Not Defteri & Paint Çizim Stüdyosu</h2>
+            <p>Şalter kapalıyken yazılı notlarını tut, şalteri açtığında renkli kalemlerle çizim yap! İkisi de ayrı ayrı cihaz hafızana kaydedilir.</p>
+          </div>
+          <div class="notebook-toggle-pill">
+            <span id="noteModeLabelText" class="active-lbl">📝 Notlar (Kapalı)</span>
+            <label class="switch-ui">
+              <input type="checkbox" id="notebookPaintToggle" />
+              <span class="switch-track"></span>
+            </label>
+            <span id="paintModeLabelText">🎨 Paint Çizim (Açık)</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="writtenNotesPanel" class="lined-box">
+        <textarea id="studentNotesTextarea" placeholder="Ders notlarını, kelimeleri veya ödevlerini buraya yaz..."></textarea>
+        <div class="flex-between-wrap" style="margin-top:10px">
+          <span id="notesSaveStatus" class="save-ok-text">✅ Tarayıcı hafızasına otomatik kaydedildi.</span>
+          <button id="clearNotesBtn" class="mini-pill-btn outline-pill">Notları Temizle</button>
+        </div>
+      </div>
+
+      <div id="paintCanvasPanel" class="lined-box hidden">
+        <div class="paint-controls-bar">
+          <div id="paintColorSwatches" class="color-palette-row">
+            <button class="color-dot active" data-color="#0f172a" style="background:#0f172a"></button>
+            <button class="color-dot" data-color="#2563eb" style="background:#2563eb"></button>
+            <button class="color-dot" data-color="#0ea5e9" style="background:#0ea5e9"></button>
+            <button class="color-dot" data-color="#ef4444" style="background:#ef4444"></button>
+            <button class="color-dot" data-color="#eab308" style="background:#eab308"></button>
+            <button class="color-dot" data-color="#22c55e" style="background:#22c55e"></button>
+            <button class="color-dot" data-color="#a855f7" style="background:#a855f7"></button>
+            <button class="color-dot" data-color="#f97316" style="background:#f97316"></button>
+          </div>
+          <div class="brush-tools-row">
+            <label>Kalem Kalınlığı: <input type="range" id="paintBrushSize" min="2" max="22" value="4" /></label>
+            <button id="paintEraserBtn" class="mini-pill-btn outline-pill">🧽 Silgi</button>
+            <button id="paintClearBtn" class="mini-pill-btn danger-pill">🗑️ Temizle</button>
+          </div>
+        </div>
+        <div class="paint-canvas-frame">
+          <canvas id="studioPaintCanvas" width="860" height="380"></canvas>
+        </div>
+        <p id="paintSaveStatus" class="save-ok-text" style="margin-top:8px">🎨 Çizimin otomatik olarak cihaz belleğine kaydedildi.</p>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         SAYFA 6: CLASSROOM GAMES ARENA
+    ======================================================== -->
+    <section id="page-games" class="notebook-page">
+      <div class="lined-box section-banner-box">
+        <h2>🎮 Classroom Games Arena</h2>
+        <p>Oyununu seç, skorunu topla! Ortak oturumda arkadaşlarınla yarış; zorluk kademesini, Round sayısını veya Hedef Skoru belirle.</p>
+      </div>
+
+      <div id="gameTypeSelectorRow" class="games-pill-nav">
+        <button class="game-select-pill active" data-game="quiz">⚡ Quiz Arena</button>
+        <button class="game-select-pill" data-game="word">🔤 Word Finder</button>
+        <button class="game-select-pill" data-game="tf">✅ True or False</button>
+        <button class="game-select-pill" data-game="sentence">🧩 Sentence Builder</button>
+      </div>
+
+      <div class="lined-box game-status-bar">
+        <div class="game-bar-left">
+          <span>👤 Oyuncu: <strong id="arenaPlayerName">Misafir Öğrenci</strong></span>
+          <button id="changeUserInArenaBtn" class="mini-pill-btn outline-pill">Kullanıcı Değiştir</button>
+          <span>🏆 Bu Maçtaki Skor: <strong id="arenaCurrentMatchScore">0</strong> Puan</span>
+        </div>
+        <div class="game-bar-right">
+          <span id="arenaHostPermissionLabel" class="yellow-host-pill">👑 Yönetici: Sadece Teacher Deniz</span>
+          <button id="openGameSetupModalBtn" class="big-orange-action-btn">🚀 Yeni Oyun Başlat</button>
+          <button id="joinLiveSessionBtn" class="mini-pill-btn register-pill hidden">🤝 Oturuma Katıl</button>
+        </div>
+      </div>
+
+      <div id="liveRoomBanner" class="live-session-strip">
+        <span id="liveRoomStatusText">📡 Ortak canlı oyun durumu: Hazır</span>
+        <span id="liveRoomParticipants">Katılımcılar: -</span>
+      </div>
+
+      <div id="gameLockedOverlay" class="lined-box locked-arena-box hidden">
+        <h3>🔒 Oyun Kurma Şu An Sadece Teacher Deniz'e Özel!</h3>
+        <p>Öğretmen panelindeki oyun kurma tuşu şu an kapalı olduğu için oyunlara tek başına erişemezsin. <strong>Teacher Deniz</strong> ortak bir oyun kurduğunda bu ekran otomatik açılacak ve sınıfla birlikte oynayacaksın!</p>
+      </div>
+
+      <div id="activeGameStageCard" class="lined-box question-arena-card">
+        <div class="arena-card-top">
+          <span id="stageGameBadge" class="tag-orange">⚡ QUIZ ARENA</span>
+          <span id="stageLevelBadge" class="meta-text">Lise - 9. Sınıf</span>
+          <span id="arenaRoundProgressBadge" class="meta-text">Soru 1 / 10</span>
+        </div>
+
+        <h3 id="gameQuestionTitle" class="arena-question-heading">Which word means 'working very hard and carefully'?</h3>
+        <div id="gameInteractiveArea" class="arena-options-wrap"></div>
+        <p id="gameInstantFeedback" class="arena-feedback-msg"></p>
+      </div>
+
+      <div id="matchEndPodiumCard" class="lined-box hidden">
+        <h3>🏆 Oyun Bitti! Maç Sonu Sıralaması (1. / 2. / 3.)</h3>
+        <div id="podiumWinnersList" class="vocab-three-grid" style="margin:14px 0"></div>
+        <button id="closePodiumBtn" class="mini-pill-btn orange-pill">Yeni Tura Geç</button>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         SAYFA 7: PRATİK İNGİLİZCE & DERS İPUÇLARI
+    ======================================================== -->
+    <section id="page-tips" class="notebook-page">
+      <div class="lined-box section-banner-box">
+        <h2>💡 Pratik İngilizce & Ders İpuçları</h2>
+        <p>Teacher Deniz'in İngilizceyi daha hızlı, kalıcı ve özgüvenli öğrenmen için hazırladığı altın çalışma rehberi!</p>
+      </div>
+
+      <div class="vocab-three-grid">
+        <div class="vocab-lined-card">
+          <span class="tag-orange">İPUCU #1 • KELİME HAFIZASI</span>
+          <h3>📌 Kelimeleri Cümle İçinde Öğren</h3>
+          <p class="postit-tr">Tek başına kelime ezberlemek yerine o kelimeyle kendi hayatından 1 kısa İngilizce cümle kur.</p>
+          <p class="postit-ex">Örn: "Diligent" kelimesini sadece "çalışkan" diye değil, "I am a diligent student" diyerek kodla!</p>
+        </div>
+
+        <div class="vocab-lined-card">
+          <span class="tag-orange">İPUCU #2 • KONUŞMA ÖZGÜVENİ</span>
+          <h3>🗣️ Hata Yapmaktan Asla Korkma</h3>
+          <p class="postit-tr">İngilizce konuşurken yapılan her hata, beyninin doğru kalıbı öğrenmesi için attığı en güçlü adımdır.</p>
+          <p class="postit-ex">Sınıfta Şanslı Kalem sana çıktığında kısa da olsa mutlaka kendi cümleni kur!</p>
+        </div>
+
+        <div class="vocab-lined-card">
+          <span class="tag-orange">İPUCU #3 • DİNLEME & TELAFFUZ</span>
+          <h3>🎧 Günde 5 Dakika Sesli Tekrar (Shadowing)</h3>
+          <p class="postit-tr">Dinleme Laboratuvarı'nda duyduğun cümleyi hemen ardından aynı vurguyla yüksek sesle tekrar et.</p>
+          <p class="postit-ex">Bu teknik hem kulağını hem de telaffuz kaslarını en hızlı geliştiren yöntemdir.</p>
+        </div>
+
+        <div class="vocab-lined-card">
+          <span class="tag-orange">İPUCU #4 • GRAMER MANTIĞI</span>
+          <h3>📐 Formülleri Görselleştir</h3>
+          <p class="postit-tr">Tense'leri ezberlemek yerine Kişisel Not Defteri'ndeki Paint çizim kısmında zaman çizelgesi çizerek çalış.</p>
+          <p class="postit-ex">Görsel hafıza gramer kurallarını unutmamanı sağlar.</p>
+        </div>
+
+        <div class="vocab-lined-card">
+          <span class="tag-orange">İPUCU #5 • GÜNLÜK RUTİN</span>
+          <h3>⏱️ Crayon Timer ile 15 Dakika Odak</h3>
+          <p class="postit-tr">Her akşam sadece 15 dakika telefon bildirimlerini kapatıp Günün Kelimesi ve Deyimi'ni tekrar et.</p>
+          <p class="postit-ex">"Small daily improvements lead to stunning results!"</p>
+        </div>
+
+        <div class="vocab-lined-card">
+          <span class="tag-orange">İPUCU #6 • OYUNLAŞTIRMA</span>
+          <h3>🎮 Oyunlarla Kalıcı Tekrar</h3>
+          <p class="postit-tr">Classroom Games Arena'da çözdüğün her soru kelimeleri uzun süreli hafızana taşır.</p>
+          <p class="postit-ex">Hem eğlen hem de kendi gelişimini takip et!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         SAYFA 8: WEB SİTESİ ŞİKAYET & ÖNERİ KUTUSU
+    ======================================================== -->
+    <section id="page-complaints" class="notebook-page">
+      <div class="lined-box section-banner-box">
+        <h2>📮 Web Sitesi Şikayet & Yenilik Öneri Bölümü</h2>
+        <p>Web sitesinde gördüğün sorunları veya gelmesini istediğin yeni özellikleri buradan doğrudan Deniz Hoca'ya iletebilirsin.</p>
+      </div>
+
+      <div class="lined-box">
+        <div class="form-stack">
+          <label>Bildirim Konusu:</label>
+          <select id="complaintTypeSelect">
+            <option value="Web Sitesi Sorunu / Şikayet">🐞 Web Sitesi Sorunu / Şikayet</option>
+            <option value="Gelmesini İstediğim Yenilik">💡 Gelmesini İstediğim Yenilik</option>
+            <option value="Oyun / Sözlük Önerisi">🎮 Oyun veya Kelime Önerisi</option>
+          </select>
+          <label>Mesajın:</label>
+          <textarea id="complaintMessageInput" rows="4" placeholder="Karşılaştığın sorunu veya eklenmesini istediğin yeniliği detaylıca buraya yaz..."></textarea>
+          <button id="sendComplaintBtn" class="mini-pill-btn orange-pill">🚀 Deniz Hoca'ya Gönder</button>
+          <p id="complaintFeedbackMsg" class="save-ok-text"></p>
+        </div>
+      </div>
+
+      <!-- SADECE DENİZ HOCA'NIN ARAYÜZÜNDE GÖZÜKEN GELEN MESAJLAR BÖLÜMÜ -->
+      <div id="teacherMessagesSection" class="lined-box hidden">
+        <div class="flex-between-wrap" style="margin-bottom:12px">
+          <h3>📬 Deniz Hoca'ya Özel Gelen Şikayet & Öneri Mesajları</h3>
+          <button id="clearAllComplaintsBtn" class="mini-pill-btn outline-pill">Tüm Mesajları Temizle</button>
+        </div>
+        <div id="teacherMessagesList" class="complaints-list-grid"></div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         SAYFA 9: GELECEK ATÖLYE MODÜLLERİ
+    ======================================================== -->
+    <section id="page-workshop" class="notebook-page">
+      <div class="lined-box section-banner-box">
+        <h2>🚀 Gelecek Atölye Modülleri</h2>
+        <p>Teacher Deniz Creative Studio modüler çekirdeği; yeni eğitim araçları, özelleştirmeler ve sürüm güncellemeleri için hazır!</p>
+      </div>
+
+      <div class="vocab-three-grid" style="margin-bottom:24px">
+        <div class="workshop-lined-card">
+          <div class="workshop-bar">YAKINDA</div>
+          <h4>✨ Arayüz İyileştirmeleri & Yeni Arayüz</h4>
+          <p>Arayüz iyileştirmeleri yapılacak ve daha akıcı, modern bir yeni arayüz tasarımına geçiş sağlanacak.</p>
+        </div>
+
+        <div class="workshop-lined-card">
+          <div class="workshop-bar">YAKINDA</div>
+          <h4>🕹️ Yeni Oyunlar & Genişletilmiş Kelime Havuzu</h4>
+          <p>Var olan oyunların kelime havuzları genişletilecek; ayrıca <strong>Adam Asmaca (Hangman)</strong>, <strong>Kelime Zinciri (Word Chain)</strong> ve <strong>Hafıza Kartları</strong> oyunları eklenecek.</p>
+        </div>
+
+        <div class="workshop-lined-card">
+          <div class="workshop-bar">PLANLANANLAR ARASINDA</div>
+          <h4>📸 Öğrenciler İçin Paylaşım Duvarı</h4>
+          <p>Öğrencilerin fotoğraf, video ve kazandıkları rozetleri arkadaşlarıyla paylaşabileceği duvar (Kazanamayan öğrencilerin üzülmemesi adına değerlendirme aşamasında).</p>
+        </div>
+      </div>
+
+      <!-- GÜNCELLEME NOTLARI ; v1.1 -->
+      <div class="lined-box">
+        <h3>📋 Güncelleme Notları ; v1.1</h3>
+        <div class="patch-notes-two-cols">
+          <div class="patch-box">
+            <h4>📦 Önceki Sürümde (v1.0) Neler Vardı?</h4>
+            <ul>
+              <li>Temel rulo menülü defter arayüzü ve sabit 9 kelimelik başlangıç sözlüğü.</li>
+              <li>Sadece 6 kartlık kısa gramer özeti.</li>
+              <li>5 soruda biten kısa demo oyunlar ve tek kişilik oynanış.</li>
+              <li>Şifresiz misafir girişi ve sabit A/B/C sınıflı Şanslı Kalem.</li>
+              <li>Sadece yazılı metin alan Not Defteri ve sekmede standart dünya ikonu.</li>
+            </ul>
+          </div>
+          <div class="patch-box">
+            <h4>🚀 Yeni Sürümde (v1.1) Neler Geldi & Değişti?</h4>
+            <ul>
+              <li><strong>Şifreli & Sınıflı Öğrenci Hesapları:</strong> Sol üste yan yana <em>Oturum Aç</em> ve <em>Kayıt Ol</em> (Kullanıcı Adı, Şifre, Sınıf, Öğrenci No ve Kız/Erkek Avatar seçimi) eklendi.</li>
+              <li><strong>"Profilim" Menüsü, Kız/Erkek Avatar Stüdyosu & Duvar:</strong> Çıkış tuşunun hemen üstüne <em>Profilim</em> eklendi; isim değiştirme, kız/erkek özel avatarlar, istatistik/rozet gizleme şalteri, kayıt tarihi ve şifreli <em>Hesabımı Sil</em> getirildi.</li>
+              <li><strong>Yeni Bağımsız Bölümler:</strong> <em>Dinleme & Telaffuz Laboratuvarı</em> ve <em>Çalışma Kağıdı Oluşturucu</em> kendi özel sayfaları olarak Stüdyo & Araçlar menüsüne eklendi.</li>
+              <li><strong>Ortak Oyun Lobisi & Zorluk/Round Seçimi:</strong> Oyun kurma şalteri çalışır hale getirildi; Ortaokul/Lise/Üniversite zorluk seçimi, Round (5-20) ve Hedef Skor (500-1000 Puan) seçimi eklendi.</li>
+              <li><strong>Şanslı Kalem Sınıf Gizliliği & Öğrenci Silme:</strong> Sınıfları sadece Deniz Hoca görür; çıkış yapınca liste otomatik gizlenir. Deniz Hoca'ya onaylı öğrenci silme eklendi.</li>
+              <li><strong>Geniş Sözlük, Dev Gramer & Paint Çizim:</strong> Türkçe ↔ İngilizce çeviri, alt anlamlar, dev gramer kütüphanesi, Notlar ↔ Paint şalteri, Şikayet Kutusu, tebeşirli yeşil okul tahtası ve sekme ikonu olarak Deniz Hoca'nın avatarı eklendi.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         SAYFA 10: HAKKINDA & GELİŞTİRİCİ (KARDEŞİM DENİZ'E ÖZEL)
+    ======================================================== -->
+    <section id="page-about" class="notebook-page">
+      <div class="lined-box section-banner-box">
+        <h2>👨‍🏫 Hakkında & Geliştirici</h2>
+        <p>Kardeşim Deniz için satır satır özenle kurulan bu sınıf stüdyosunun hikayesi, vizyonu ve arkasındaki samimi emek. 💙</p>
+      </div>
+
+      <div class="about-story-grid">
+        <div class="lined-box about-story-card">
+          <span class="tag-orange">STÜDYO VİZYONU</span>
+          <h3>🎓 Teacher Deniz Creative Studio Nedir?</h3>
+          <p>
+            <strong>Teacher Deniz Creative Studio</strong>, İngilizce derslerini yalnızca defter ve kitap sayfalarında kalan bir zorunluluk olmaktan çıkarıp; merakın, oyunun ve kalıcı öğrenmenin buluştuğu canlı bir dijital sınıfa dönüştürmek için tasarlandı.
+          </p>
+          <p>
+            Sözlük ve gramer kütüphanesinden telaffuz laboratuvarına, canlı sınıf oyunlarından kişisel not ve çizim defterine kadar her modül; Deniz Hoca'nın öğrencilerine hem disiplinli hem de keyifli bir öğrenme ortamı sunması düşünülerek tek çatı altında toplandı.
+          </p>
+        </div>
+
+        <div class="lined-box about-story-card">
+          <span class="tag-dark">GELİŞTİRİCİDEN KARDEŞİME NOT</span>
+          <h3>💙 Harun'dan Kardeşi Deniz'e</h3>
+          <p>
+            Bu platformun her satır kodunda, her renginde ve her küçük ses detayında bir abinin kardeşine duyduğu gurur ve güven saklı. Öğretmenlik yolculuğunda sınıfına kendi imzanı taşıyan, modern ve işini kolaylaştıran özel bir stüdyon olsun istedim.
+          </p>
+          <p>
+            Sevdiğin mavi, siyah ve beyazın duruluğuyla şekillenen bu okul tahtası ve defter sayfaları; dokunduğun her öğrencinin zihninde güzel bir iz bırakmana vesile olsun. Yolun hep açık, derslerin hep bereketli, sınıfındaki enerji daim olsun kardeşim. 💙
+          </p>
+          <p class="about-signature">— Tasarım & Geliştirme: <strong>Harun</strong></p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       MODALLAR (OTURUM AÇ/KAYIT OL, PROFİLİM & AVATAR DUVARI, ÖĞRETMEN, OYUN KURULUMU)
+  ========================================================== -->
+
+  <!-- 1. ÖĞRENCİ OTURUM AÇ / KAYIT OL MODALI -->
+  <div id="studentAuthModal" class="modal-overlay hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="studentAuthModalTitle">🔑 Öğrenci Oturum Aç</h3>
+        <button class="close-x" data-close="studentAuthModal">✕</button>
+      </div>
+      <div class="modal-tab-switch">
+        <button id="switchToLoginTab" class="m-tab active">🔑 Oturum Aç</button>
+        <button id="switchToRegisterTab" class="m-tab">📝 Kayıt Ol</button>
+      </div>
+
+      <div id="studentLoginForm" class="form-stack">
+        <label>Kullanıcı Adı:</label>
+        <input type="text" id="loginUsernameInput" placeholder="Kullanıcı adını gir..." />
+        <label>Şifre:</label>
+        <input type="password" id="loginPasswordInput" placeholder="Şifreni gir..." />
+        <p id="loginErrorMsg" class="err-text"></p>
+        <button id="submitStudentLoginBtn" class="mini-pill-btn orange-pill">🚀 Giriş Yap</button>
+      </div>
+
+      <div id="studentRegisterForm" class="form-stack hidden">
+        <label>Kullanıcı Adı:</label>
+        <input type="text" id="regUsernameInput" placeholder="Örn: emir_9a veya zeynep_548" />
+        <label>Şifre:</label>
+        <input type="password" id="regPasswordInput" placeholder="Şifre belirle..." />
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+          <div>
+            <label>Bulunduğun Sınıf:</label>
+            <input type="text" id="regClassInput" placeholder="Örn: 9-A, 10-B" />
+          </div>
+          <div>
+            <label>Öğrenci Numaran:</label>
+            <input type="text" id="regSchoolNoInput" placeholder="Örn: 548" />
+          </div>
+        </div>
+
+        <label>Cinsiyetini Seç (Sana Özel Avatarlar Açılır):</label>
+        <div class="gender-switch-row">
+          <button type="button" id="regGenderGirlBtn" class="m-tab active">👧 Kız Avatarları</button>
+          <button type="button" id="regGenderBoyBtn" class="m-tab">👦 Erkek Avatarları</button>
+        </div>
+
+        <div id="regAvatarPicker" class="avatar-grid-picker"></div>
+
+        <p id="registerErrorMsg" class="err-text"></p>
+        <button id="submitStudentRegisterBtn" class="mini-pill-btn register-pill">✨ Kaydı Tamamla ve Başla</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. "PROFİLİM" EKRANI -->
+  <div id="avatarWallModal" class="modal-overlay hidden">
+    <div class="modal-card wide-modal">
+      <div class="modal-header">
+        <h3>👤 Profilim — Avatar Özelleştirme & Başarım Duvarı</h3>
+        <button class="close-x" data-close="avatarWallModal">✕</button>
+      </div>
+
+      <div class="wall-top-box">
+        <div id="wallAvatarCircle" class="wall-big-av">👦🏻</div>
+        <div style="flex:1">
+          <h4 id="wallUsernameTitle" style="font-size:1.3rem">Öğrenci</h4>
+          <p id="wallClassAndNoText" style="font-weight:700;color:#2563eb">Sınıf: - | Okul No: -</p>
+        </div>
+      </div>
+
+      <div class="modal-tab-switch">
+        <button id="profTabWallBtn" class="m-tab active">🛡️ Avatar Duvarı, Rozetler & İstatistikler</button>
+        <button id="profTabCustomizeBtn" class="m-tab">🎨 Profili, İsmimi & Avatarı Özelleştir</button>
+      </div>
+
+      <div id="profileWallPane">
+        <div class="privacy-box">
+          <label><input type="checkbox" id="toggleShowStats" checked /> 📊 Oyun İstatistiklerimi (Oynanan / Kazanılan / Kaybedilen / Skor) Sergile</label>
+          <label><input type="checkbox" id="toggleShowBadges" checked /> 🏅 Kazandığım Rozetleri Profilimde Sergile</label>
+        </div>
+
+        <div id="wallStatsSection" class="stats-four-grid">
+          <div class="stat-item"><strong id="wallTotalScore">0</strong><span>Toplam Skor</span></div>
+          <div class="stat-item"><strong id="wallGamesPlayed">0</strong><span>Oynanan Oyun</span></div>
+          <div class="stat-item"><strong id="wallGamesWon">0</strong><span>Kazanılan</span></div>
+          <div class="stat-item"><strong id="wallGamesLost">0</strong><span>Kaybedilen</span></div>
+        </div>
+        <p id="wallStatsHiddenNotice" class="hidden-info hidden">🔒 İstatistiklerin gizlilik tercihinle şu an gizleniyor.</p>
+
+        <h4 style="margin:10px 0 6px">🏅 Oyun Başarım Rozetleri (Skor Yaptıkça Kazanılır)</h4>
+        <div id="wallBadgesGrid" class="badges-row-grid"></div>
+        <p id="wallBadgesHiddenNotice" class="hidden-info hidden">🔒 Rozetlerin gizlilik tercihinle şu an gizleniyor.</p>
+
+        <div id="studentDangerFooter" class="wall-bottom-bar">
+          <span>📅 <strong>Kayıt Tarihi:</strong> <em id="wallRegistrationDate">-</em></span>
+          <button id="openDeleteAccountConfirmBtn" class="mini-pill-btn danger-pill">🗑️ Hesabımı Sil</button>
+        </div>
+
+        <div id="deleteAccountConfirmBox" class="delete-box hidden">
+          <p><strong>Hesabını kalıcı olarak silmek istediğine emin misin?</strong> Onaylamak için şifreni gir:</p>
+          <input type="password" id="deleteAccountPasswordInput" placeholder="Şifreni yaz..." />
+          <p id="deleteAccountErrorMsg" class="err-text"></p>
+          <div style="display:flex;gap:8px">
+            <button id="confirmDeleteStudentAccountBtn" class="mini-pill-btn danger-pill">Evet, Kalıcı Olarak Sil</button>
+            <button id="cancelDeleteStudentAccountBtn" class="mini-pill-btn outline-pill">Hayır, İptal Et</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="profileCustomizePane" class="hidden">
+        <div class="form-stack">
+          <label>✏️ Kullanıcı Adı / Görünen İsim Değiştir:</label>
+          <div style="display:flex;gap:8px">
+            <input type="text" id="editProfileNameInput" placeholder="Yeni kullanıcı adını yaz..." />
+            <button id="saveProfileNameBtn" class="mini-pill-btn orange-pill">İsmi Kaydet</button>
+          </div>
+          <p id="editNameFeedbackMsg" class="save-ok-text"></p>
+
+          <label style="margin-top:8px">🚻 Avatar Kategorisi Seç (Kız / Erkek Özel Avatarlar):</label>
+          <div class="gender-switch-row">
+            <button type="button" id="wallGenderGirlBtn" class="m-tab active">👧 Kız Avatarları</button>
+            <button type="button" id="wallGenderBoyBtn" class="m-tab">👦 Erkek Avatarları</button>
+          </div>
+
+          <div id="wallAvatarPickerGrid" class="avatar-grid-picker"></div>
+
+          <label style="margin-top:8px">🖼️ Avatar Çerçeve Rengi Seç:</label>
+          <div id="wallFramePickerRow" class="frame-picker-row">
+            <button type="button" class="frame-btn" data-frame="#2563eb" style="border-color:#2563eb">Kraliyet Mavi</button>
+            <button type="button" class="frame-btn" data-frame="#0f172a" style="border-color:#0f172a">Gece Siyahı</button>
+            <button type="button" class="frame-btn" data-frame="#0ea5e9" style="border-color:#0ea5e9">Gök Mavisi</button>
+            <button type="button" class="frame-btn" data-frame="#22c55e" style="border-color:#22c55e">Zümrüt Yeşil</button>
+            <button type="button" class="frame-btn" data-frame="#a855f7" style="border-color:#a855f7">Kraliyet Moru</button>
+            <button type="button" class="frame-btn" data-frame="#eab308" style="border-color:#eab308">Altın Sarısı</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 3. ÖĞRETMEN GİRİŞ MODALI -->
+  <div id="teacherLoginModal" class="modal-overlay hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>👨‍🏫 Teacher Deniz Girişi</h3>
+        <button class="close-x" data-close="teacherLoginModal">✕</button>
+      </div>
+      <div class="form-stack">
+        <label>Öğretmen Kullanıcı Adı:</label>
+        <input type="text" id="teacherUsernameInput" placeholder="Kullanıcı adını girin..." autocomplete="username" />
+        <label>Öğretmen Şifresi:</label>
+        <input type="password" id="teacherPasswordInput" placeholder="Şifreyi girin..." autocomplete="current-password" />
+        <p id="teacherLoginError" class="err-text"></p>
+        <button id="submitTeacherLoginBtn" class="mini-pill-btn orange-pill">🔓 Giriş Yap</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. OYUN KURULUM MODALI -->
+  <div id="gameSetupModal" class="modal-overlay hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>⚙️ Oyun Kurulumu (Zorluk & Tur Seçimi)</h3>
+        <button class="close-x" data-close="gameSetupModal">✕</button>
+      </div>
+      <div class="form-stack">
+        <label>Oyun Seç:</label>
+        <select id="setupGameTypeSelect">
+          <option value="quiz">⚡ Quiz Arena</option>
+          <option value="word">🔤 Word Finder</option>
+          <option value="tf">✅ True or False</option>
+          <option value="sentence">🧩 Sentence Builder</option>
+        </select>
+        <label>Okul Kademesi & Sınıf Zorluğu:</label>
+        <select id="setupDifficultySelect">
+          <option value="Ortaokul (5-8. Sınıf)">Ortaokul (5, 6, 7, 8. Sınıf)</option>
+          <option value="Lise (9-12. Sınıf)" selected>Lise (9, 10, 11, 12. Sınıf)</option>
+          <option value="Üniversite (Hazırlık / Akademik)">Üniversite (Hazırlık / Akademik)</option>
+        </select>
+        <label>Round Sayısı veya Hedef Skor:</label>
+        <select id="setupEndRuleSelect">
+          <option value="round-5">5 Round</option>
+          <option value="round-10" selected>10 Round</option>
+          <option value="round-15">15 Round</option>
+          <option value="round-20">20 Round</option>
+          <option value="score-500">İlk 500 Puan Yapan Kazanır</option>
+          <option value="score-1000">İlk 1000 Puan Yapan Kazanır</option>
+          <option value="unlimited">Sınırsız Oyun</option>
+        </select>
+        <button id="launchConfiguredGameBtn" class="mini-pill-btn orange-pill">🚀 Oyunu Kur ve Başlat</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. DENİZ HOCA ÖĞRENCİ SİLME ONAYI MODALI -->
+  <div id="teacherDeleteStudentModal" class="modal-overlay hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>⚠️ Öğrenci Silme Onayı</h3>
+        <button class="close-x" data-close="teacherDeleteStudentModal">✕</button>
+      </div>
+      <div class="form-stack">
+        <p id="teacherDeletePromptText" style="font-weight:800;font-size:1.05rem">Bu öğrenciyi silmek istiyor musunuz, emin misiniz hocam?</p>
+        <div style="display:flex;gap:10px;margin-top:8px">
+          <button id="teacherConfirmDeleteYesBtn" class="mini-pill-btn danger-pill">Evet</button>
+          <button id="teacherConfirmDeleteNoBtn" class="mini-pill-btn outline-pill">Hayır</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js?v=1.1"></script>
+</body>
+</html>
